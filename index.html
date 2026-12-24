@@ -33,6 +33,9 @@
       border-radius: 12px;
       font-weight: 700;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
     }
     .btn-wa { background: #22c55e; color: #052e16; }
     .btn-mail { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
@@ -43,20 +46,25 @@
       gap: 16px;
       margin-top: 32px;
     }
-    .card {
+    .card, .box {
       background: #111827;
       border: 1px solid #1f2937;
       border-radius: 18px;
       padding: 22px;
     }
+    .box { margin-top: 24px; }
     .price { font-size: 26px; font-weight: 800; color: #4ade80; margin: 8px 0; }
     ul { padding-right: 18px; margin: 10px 0 0; color: #cbd5e1; }
-    .pay-box {
-      margin-top: 24px;
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 18px;
-      padding: 22px;
+    label { display: block; margin-top: 12px; font-size: 14px; color: #e2e8f0; }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: inherit;
     }
     .foot { margin-top: 36px; color: #64748b; font-size: 14px; text-align: center; }
   </style>
@@ -70,7 +78,7 @@
     </p>
 
     <div class="actions">
-      <a class="btn btn-wa" href="https://wa.me/2010XXXXXXXX?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D9%87%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">تواصل واتساب</a>
+      <a class="btn btn-wa" href="https://wa.me/201098310050?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D9%87%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">تواصل واتساب</a>
       <a class="btn btn-mail" href="mailto:yasserfahd041@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">إرسال إيميل</a>
       <a class="btn btn-pay" href="#payment">طرق الدفع والحجز</a>
     </div>
@@ -78,7 +86,7 @@
     <div class="grid">
       <div class="card">
         <h3>باقة البداية</h3>
-        <div class="price">500 ج.م / 5</div>
+        <div class="price">500 ج.م</div>
         <ul>
           <li>صفحة هبوط واحدة متجاوبة</li>
           <li>أزرار واتساب وتواصل مباشر</li>
@@ -87,7 +95,7 @@
       </div>
       <div class="card">
         <h3>باقة النمو</h3>
-        <div class="price">1,200 ج.م / 5</div>
+        <div class="price">1,200 ج.م</div>
         <ul>
           <li>تصميم مخصص + قسم أسعار/باقات</li>
           <li>ربط نموذج طلب أو رابط دفع</li>
@@ -96,17 +104,47 @@
       </div>
     </div>
 
-    <div class="pay-box" id="payment">
+    <div class="box" id="order">
+      <h3>اطلب صفحتك الآن</h3>
+      <label for="clientName">الاسم</label>
+      <input id="clientName" type="text" placeholder="اكتب اسمك" />
+
+      <label for="plan">الباقة المطلوبة</label>
+      <select id="plan">
+        <option value="باقة البداية (500 ج.م)">باقة البداية (500 ج.م)</option>
+        <option value="باقة النمو (1,200 ج.م)">باقة النمو (1,200 ج.م)</option>
+      </select>
+
+      <label for="notes">تفاصيل سريعة</label>
+      <textarea id="notes" rows="3" placeholder="نوع النشاط أو الفكرة المطلوبة"></textarea>
+
+      <div class="actions">
+        <button class="btn btn-wa" type="button" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+      </div>
+    </div>
+
+    <div class="box" id="payment">
       <h3>الدفع والحجز</h3>
       <p class="sub">
         يتم تأكيد الحجز بعد مراجعة التفاصيل والاتفاق على الموعد. يمكنك إرسال رسالة على واتساب لاستلام رابط الدفع المباشر أو بيانات التحويل المناسبة لبلدك.
       </p>
       <div class="actions">
-        <a class="btn btn-wa" href="https://wa.me/2010XXXXXXXX?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9">اطلب رابط الدفع</a>
+        <a class="btn btn-wa" href="https://wa.me/201098310050?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9">اطلب رابط الدفع</a>
       </div>
     </div>
 
     <div class="foot">© فهد ياسر — جميع الحقوق محفوظة</div>
   </div>
+
+  <script>
+    function sendOrder() {
+      const wa = "201098310050";
+      const name = document.getElementById("clientName").value.trim() || "عميل";
+      const plan = document.getElementById("plan").value;
+      const notes = document.getElementById("notes").value.trim() || "لا توجد تفاصيل إضافية";
+      const msg = "أهلاً فهد، أنا " + name + " - الباقة: " + plan + " - التفاصيل: " + notes;
+      window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+  </script>
 </body>
 </html>
