@@ -36,6 +36,7 @@
     }
     .btn-wa { background: #22c55e; color: #052e16; }
     .btn-mail { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-pay { background: #38bdf8; color: #082f49; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -50,6 +51,13 @@
     }
     .price { font-size: 26px; font-weight: 800; color: #4ade80; margin: 8px 0; }
     ul { padding-right: 18px; margin: 10px 0 0; color: #cbd5e1; }
+    .pay-box {
+      margin-top: 24px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 22px;
+    }
     .foot { margin-top: 36px; color: #64748b; font-size: 14px; text-align: center; }
   </style>
 </head>
@@ -62,14 +70,15 @@
     </p>
 
     <div class="actions">
-      <a class="btn btn-wa" href="https://wa.me/201098310050?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D9%87%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">تواصل واتساب</a>
+      <a class="btn btn-wa" href="https://wa.me/2010XXXXXXXX?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D9%87%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">تواصل واتساب</a>
       <a class="btn btn-mail" href="mailto:yasserfahd041@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7">إرسال إيميل</a>
+      <a class="btn btn-pay" href="#payment">طرق الدفع والحجز</a>
     </div>
 
     <div class="grid">
       <div class="card">
         <h3>باقة البداية</h3>
-        <div class="price">حسب الاتفاق</div>
+        <div class="price">500 ج.م / 5</div>
         <ul>
           <li>صفحة هبوط واحدة متجاوبة</li>
           <li>أزرار واتساب وتواصل مباشر</li>
@@ -78,12 +87,22 @@
       </div>
       <div class="card">
         <h3>باقة النمو</h3>
-        <div class="price">الأكثر طلباً</div>
+        <div class="price">1,200 ج.م / 5</div>
         <ul>
           <li>تصميم مخصص + قسم أسعار/باقات</li>
           <li>ربط نموذج طلب أو رابط دفع</li>
           <li>تعديلات سريعة بعد التسليم</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="pay-box" id="payment">
+      <h3>الدفع والحجز</h3>
+      <p class="sub">
+        يتم تأكيد الحجز بعد مراجعة التفاصيل والاتفاق على الموعد. يمكنك إرسال رسالة على واتساب لاستلام رابط الدفع المباشر أو بيانات التحويل المناسبة لبلدك.
+      </p>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/2010XXXXXXXX?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9">اطلب رابط الدفع</a>
       </div>
     </div>
 
