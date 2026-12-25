@@ -162,3 +162,32 @@
     document.getElementById("intro").style.display = "none";
   };
 </script>
+<div class="wrap">
+  <div class="card">
+    <h2>معرض أعمال مصغر</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item"><strong>براند عطور</strong> — صفحة هبوط داكنة بطلب واتساب مباشر</div>
+      <div class="portfolio-item"><strong>كورس أونلاين</strong> — عرض باقات وزر حجز سريع</div>
+      <div class="portfolio-item"><strong>مطعم / كافيه</strong> — منيو سريع متوافق مع الموبايل</div>
+    </div>
+  </div>
+
+  <form class="card" onsubmit="sendOrder(event)">
+    <h2>اطلب صفحتك الآن</h2>
+    <input id="clientName" placeholder="اسمك أو اسم البراند" required />
+    <select id="plan">
+      <option value="باقة البداية (500 ج.م)">باقة البداية — 500 ج.م</option>
+      <option value="باقة النمو (950 ج.م)">باقة النمو — 950 ج.م</option>
+    </select>
+    <textarea id="notes" rows="3" placeholder="تفاصيل إضافية أو رابط حسابك"></textarea>
+    <div class="btn-row">
+      <button class="btn-main" type="submit">إرسال الطلب على واتساب</button>
+    </div>
+  </form>
+</div>
+
+<div class="float-bar">
+  <button class="btn-sec" id="muteBtn" type="button" onclick="toggleMute()">الصوت: شغال</button>
+  <button class="btn-sec" type="button" onclick="sharePage()">مشاركة</button>
+</div>
+<script src="app.js"></script>
