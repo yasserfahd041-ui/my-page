@@ -1,0 +1,19 @@
+body {
+  background: radial-gradient(circle at top, #260910 0%, #070607 65%);
+  color: #f7f2f3;
+  font-family: 'Cairo', sans-serif;
+}
+.wm {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.wm span {
+  font-size: clamp(4rem, 16vw, 11rem);
+  font-weight: 900;
+  color: rgba(155, 29, 55, 0.08);
+  transform: rotate(-16deg);
+}

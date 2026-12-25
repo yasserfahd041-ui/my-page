@@ -148,3 +148,17 @@
   </script>
 </body>
 </html>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<div class="wm"><span>FAHD YASSER</span></div>
+<div id="intro" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at center,#2d0a13 0%,#050405 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <div style="font-size:2rem;font-weight:900">فهد ياسر</div>
+  <button id="enterBtn" style="padding:12px 28px;border-radius:999px;border:0;background:#9b1d37;color:#fff;font-weight:700">دخول الموقع</button>
+</div>
+<script src="welcome.js"></script>
+<script>
+  document.getElementById("enterBtn").onclick = () => {
+    playWelcomeChime();
+    document.getElementById("intro").style.display = "none";
+  };
+</script>
