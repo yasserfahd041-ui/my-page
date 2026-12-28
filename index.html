@@ -67,7 +67,15 @@
       font-family: inherit;
     }
     .foot { margin-top: 36px; color: #64748b; font-size: 14px; text-align: center; }
-  </style>
+  #fahd-intro{position:fixed;inset:0;background:#0a0a0a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s}
+#fahd-intro h1{color:#fff;font-size:52px;letter-spacing:14px;margin:0;animation:fahdIn 1.4s ease}
+#fahd-intro h1 span{color:#c9a227}
+#fahd-intro p{color:#c9a227;letter-spacing:4px}
+#fahd-intro .line{width:120px;height:2px;background:#c9a227;margin:14px}
+@keyframes fahdIn{from{opacity:0;letter-spacing:30px}to{opacity:1;letter-spacing:14px}}
+body{background-image:radial-gradient(rgba(201,162,39,.07) 1px,transparent 1px);background-size:26px 26px}
+h2::after{content:" ✦ ✦ ✦";color:#c9a227;font-size:14px}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -194,5 +202,7 @@
   <button class="btn-sec" type="button" onclick="sharePage()">مشاركة</button>
 </div>
 <script src="app.js"></script>
+<div id="fahd-intro"><h1>FA<span>HD</span></h1><div class="line"></div><p>✦ PORTFOLIO ✦</p></div>
+<script>setTimeout(()=>{let i=document.getElementById('fahd-intro');i.style.opacity=0;setTimeout(()=>i.remove(),800)},2200)</script>
 </body>
 </html>
