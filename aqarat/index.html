@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAHD</title>
+<title>نايل للعقارات</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0a0a0a;color:#fff;overflow-x:hidden}
@@ -38,9 +38,9 @@ footer{text-align:center;padding:45px;color:#777}
 .ornament{color:#c9a45c;letter-spacing:8px;margin:12px 0}.marquee{overflow:hidden;white-space:nowrap;background:#c9a45c;color:#000;font-weight:900;padding:10px 0}.marquee div{display:inline-block;animation:move 18s linear infinite}@keyframes move{to{transform:translateX(50%)}}.features{display:flex;gap:14px;overflow-x:auto;padding:10px 22px 35px}.feature{flex:0 0 70%;max-width:300px;text-align:center;border:1px solid #333;border-radius:20px;padding:24px 15px;background:#101010}.feature h3{color:#c9a45c;margin:10px 0}</style>
 </head>
 <body>
-<div id="intro" onclick="this.style.display='none'"><div class="logo-intro">FAHD</div><div class="line"></div><p>بيتك الجديد يبدأ من هنا</p></div>
-<header><div class="logo">FAHD</div></header>
-<section class="hero"><div class="ornament">✦ ◆ ✦ ◆ ✦</div><h1>بيتك الجديد يبدأ من هنا</h1><p>شقق وفيلات للبيع والإيجار</p><a class="btn" href="#shop">شوف الشقق</a><div class="ornament">✦ ◆ ✦ ◆ ✦</div></section><div class="marquee"><div>FAHD ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ FAHD ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ </div></div>
+<div id="intro" onclick="this.style.display='none'"><div class="logo-intro">نايل</div><div class="line"></div><p>بيتك الجديد يبدأ من هنا</p></div>
+<header><div class="logo">نايل</div></header>
+<section class="hero"><div class="ornament">✦ ◆ ✦ ◆ ✦</div><h1>بيتك الجديد يبدأ من هنا</h1><p>شقق وفيلات للبيع والإيجار</p><a class="btn" href="#shop">شوف الشقق</a><div class="ornament">✦ ◆ ✦ ◆ ✦</div></section><div class="marquee"><div>نايل ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ نايل ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ </div></div>
 <h2 class="title" id="shop">✦ أحدث العقارات ✦</h2>
 <div class="filters">
 <button class="active" onclick="filterItems('all',this)">الكل</button>
@@ -48,7 +48,7 @@ footer{text-align:center;padding:45px;color:#777}
 <button onclick="filterItems('coat',this)">للإيجار</button>
 </div>
 <section class="products" id="products"></section>
-<footer>FAHD © 2026</footer>
+<footer>نايل © 2026</footer>
 <script>
 const phone="201098310050";
 const items=[
@@ -72,7 +72,7 @@ function filterItems(f,btn){currentFilter=f;document.querySelectorAll(".filters 
 function order(i){
 if(!selected[i]){alert("اختار عدد الغرف الأول");return}
 const item=items[i];
-const msg="أهلاً FAHD، عايز أطلب:\n"+item.name+"\nعدد الغرف: "+selected[i]+"\nالسعر: "+item.price+" جنيه";
+const msg="أهلاً نايل، عايز أطلب:\n"+item.name+"\nعدد الغرف: "+selected[i]+"\nالسعر: "+item.price+" جنيه";
 window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
 }
 render();
