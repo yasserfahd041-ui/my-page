@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAHD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;overflow-x:hidden}
+#intro{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:introOut 1s ease 2.8s forwards}
+#intro .logo-intro{font-size:64px;font-weight:900;animation:logoIn 2.2s ease forwards}
+#intro .line{width:0;height:2px;background:#c9a45c;margin:18px 0;animation:lineIn 1.8s ease .5s forwards}
+#intro p{color:#c9a45c;letter-spacing:4px;font-size:15px;opacity:0;animation:fadeIn 1s ease 1.2s forwards}
+@keyframes logoIn{from{opacity:0;letter-spacing:2px}to{opacity:1;letter-spacing:22px}}
+@keyframes lineIn{to{width:220px}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+header{padding:20px;text-align:center;position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #222;z-index:10}
+.logo{font-size:38px;font-weight:900;letter-spacing:8px}
+.hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.88)),url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200') center/cover}
+.hero h1{font-size:52px;margin-bottom:15px}
+.hero p{color:#ddd;font-size:19px;margin-bottom:30px}
+.btn{background:#c9a45c;color:#000;padding:15px 38px;border-radius:30px;text-decoration:none;font-weight:bold}
+.title{text-align:center;font-size:34px;padding:50px 20px 10px}
+.filters{display:flex;gap:12px;justify-content:center;padding:25px 15px 5px;flex-wrap:wrap}
+.filters button{background:#161616;color:#fff;border:1px solid #333;padding:12px 28px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer}
+.filters button.active{background:#c9a45c;color:#000;border-color:#c9a45c}
+.products{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:15px 22px 35px}
+.card{flex:0 0 82%;max-width:430px;scroll-snap-align:center;box-shadow:0 0 0 5px #0a0a0a,0 0 0 6px #5c4a24;background:#161616;border:1px solid #262626;border-radius:22px;overflow:hidden;text-align:center;padding-bottom:22px}
+.card img{width:100%;height:340px;object-fit:cover;object-position:top}
+.card h3{margin:18px 10px 8px}
+.price{color:#c9a45c;margin-bottom:14px;font-size:18px;font-weight:bold}
+.sizes{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.sizes button{background:#222;color:#fff;border:1px solid #444;width:78px;height:40px;border-radius:10px;font-weight:bold;cursor:pointer}
+.sizes button.selected{background:#fff;color:#000}
+.order{background:#25D366;color:#fff;border:none;padding:13px 26px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:45px;color:#777}
+.ornament{color:#c9a45c;letter-spacing:8px;margin:12px 0}.marquee{overflow:hidden;white-space:nowrap;background:#c9a45c;color:#000;font-weight:900;padding:10px 0}.marquee div{display:inline-block;animation:move 18s linear infinite}@keyframes move{to{transform:translateX(50%)}}.features{display:flex;gap:14px;overflow-x:auto;padding:10px 22px 35px}.feature{flex:0 0 70%;max-width:300px;text-align:center;border:1px solid #333;border-radius:20px;padding:24px 15px;background:#101010}.feature h3{color:#c9a45c;margin:10px 0}</style>
+</head>
+<body>
+<div id="intro" onclick="this.style.display='none'"><div class="logo-intro">FAHD</div><div class="line"></div><p>بيتك الجديد يبدأ من هنا</p></div>
+<header><div class="logo">FAHD</div></header>
+<section class="hero"><div class="ornament">✦ ◆ ✦ ◆ ✦</div><h1>بيتك الجديد يبدأ من هنا</h1><p>شقق وفيلات للبيع والإيجار</p><a class="btn" href="#shop">تسوق دلوقتي</a><div class="ornament">✦ ◆ ✦ ◆ ✦</div></section><div class="marquee"><div>FAHD ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ FAHD ✦ شقق للبيع ✦ شقق للإيجار ✦ توصيل في نفس اليوم ✦ </div></div>
+<h2 class="title" id="shop">✦ أحدث العقارات ✦</h2>
+<div class="filters">
+<button class="active" onclick="filterItems('all',this)">الكل</button>
+<button onclick="filterItems('suit',this)">للبيع</button>
+<button onclick="filterItems('coat',this)">للإيجار</button>
+</div>
+<section class="products" id="products"></section>
+<footer>FAHD © 2026</footer>
+<script>
+const phone="201098310050";
+const items=[
+{name:"شقة 3 غرف - مدينة نصر",price:2850000,type:"suit",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000"},
+{name:"شقة للإيجار - المعادي",price:12000,type:"coat",img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000"},
+{name:"شقة فاخرة - التجمع الخامس",price:4500000,type:"suit",img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1000"},
+{name:"شقة للإيجار - مصر الجديدة",price:9000,type:"coat",img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1000"},
+{name:"شقة 2 غرفة - 6 أكتوبر",price:1650000,type:"suit",img:"https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=1000"},
+{name:"شقة للإيجار - الزمالك",price:25000,type:"coat",img:"https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1000"}
+];
+let selected={};
+let currentFilter="all";
+function render(filter="all"){
+document.getElementById("products").innerHTML=items.map((item,i)=>{
+if(filter!=="all"&&item.type!==filter)return "";
+return `<div class="card"><img src="${item.img}"><h3>${item.name}</h3><div class="price">${item.price} جنيه</div><div class="sizes">${["2 غرفة","3 غرف","4 غرف"].map(s=>`<button class="${selected[i]===s?"selected":""}" onclick="pick(${i},'${s}')">${s}</button>`).join("")}</div><button class="order" onclick="order(${i})">احجز معاينة واتساب</button></div>`;
+}).join("");
+}
+function pick(i,s){selected[i]=s;render(currentFilter)}
+function filterItems(f,btn){currentFilter=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render(f)}
+function order(i){
+if(!selected[i]){alert("اختار عدد الغرف الأول");return}
+const item=items[i];
+const msg="أهلاً FAHD، عايز أطلب:\n"+item.name+"\nعدد الغرف: "+selected[i]+"\nالسعر: "+item.price+" جنيه";
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+render();
+</script>
+<h2 style="text-align:center;font-size:30px">✦ ليه FAHD؟ ✦</h2><section class="features"><div class="feature"><div style="font-size:38px">👔</div><h3>مواقع مميزة</h3><p>قريبة من كل الخدمات</p></div><div class="feature"><div style="font-size:38px">🚚</div><h3>معاينة سريعة</h3><p>في نفس اليوم</p></div><div class="feature"><div style="font-size:38px">💵</div><h3>تقسيط متاح</h3><p>بمقدم بسيط</p></div><div class="feature"><div style="font-size:38px">↩️</div><h3>أوراق سليمة</h3><p>عقود موثقة</p></div></section></body>
+</html>
